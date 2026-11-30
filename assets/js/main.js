@@ -2,6 +2,73 @@
 (function () {
   'use strict';
 
+  /* ---- Christmas intro (the user, 2026-11-25) ----
+     The homepage's greeting overlay (.xmas, style.css) plays when the <head>
+     script of index(-en).html has set html.xmas-on. It is drawn and timed by
+     CSS; this adds the snow, lets a click or any key skip it, and takes it out
+     of the page when it has faded. Pages without it lose the markup at once. */
+  (function () {
+    var root = document.documentElement, box = document.querySelector('.xmas');
+    if (!box) return;
+    if (!root.classList.contains('xmas-on')) { box.parentNode.removeChild(box); return; }
+    var done = false, raf = 0;
+    function finish() {
+      if (done) return;
+      done = true;
+      cancelAnimationFrame(raf);
+      document.removeEventListener('keydown', skip, true);
+      window.removeEventListener('resize', size);
+      root.classList.remove('xmas-on');
+      if (box.parentNode) box.parentNode.removeChild(box);
+    }
+    function skip() { box.classList.add('is-out'); }
+    box.addEventListener('animationend', function (e) { if (e.target === box && e.animationName === 'xmas-out') finish(); });
+    box.addEventListener('click', skip);
+    document.addEventListener('keydown', skip, true);
+    setTimeout(finish, 5500);   // should animationend never come (a hidden tab)
+
+    // snow: a canvas behind the tree, flakes drifting down at their own pace
+    var cv = document.createElement('canvas'), cx = cv.getContext && cv.getContext('2d');
+    if (!cx) return;
+    box.insertBefore(cv, box.firstChild);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, flakes = [];
+    var COLS = ['255,255,255', '255,255,255', '255,255,255', '196,155,216', '139,164,251'];
+    // as many flakes as the screen is big - topped up when it grows (a page
+    // opened in a background tab measures 0 x 0 at first)
+    function size() {
+      W = box.clientWidth; H = box.clientHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      for (var n = Math.min(170, Math.round(W * H / 8000)); flakes.length < n;) {
+        var r = 0.7 + Math.random() * 2.3;
+        flakes.push({ x: Math.random() * W, y: Math.random() * H, r: r, v: 14 + r * 16 + Math.random() * 12,
+                      p: Math.random() * 6.28, a: 0.3 + Math.random() * 0.6, c: COLS[(Math.random() * COLS.length) | 0] });
+      }
+    }
+    size();
+    window.addEventListener('resize', size);
+    var last = 0;
+    function frame(t) {
+      var dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
+      last = t;
+      if (!W && box.clientWidth) size();
+      cx.clearRect(0, 0, W, H);
+      for (var k = 0; k < flakes.length; k++) {
+        var f = flakes[k];
+        f.p += dt;
+        f.y += f.v * dt;
+        f.x += Math.sin(f.p * 1.1) * 0.35;
+        if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+        cx.beginPath();
+        cx.fillStyle = 'rgba(' + f.c + ',' + f.a + ')';
+        cx.arc(f.x, f.y, f.r, 0, 6.2832);
+        cx.fill();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+  })();
+
   /* ---- Form delivery: one place for both the contact form and the call-back
      panel.
 
