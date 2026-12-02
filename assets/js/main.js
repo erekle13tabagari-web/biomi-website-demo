@@ -11,13 +11,13 @@
     var root = document.documentElement, box = document.querySelector('.xmas');
     if (!box) return;
     if (!root.classList.contains('xmas-on')) { box.parentNode.removeChild(box); return; }
-    var done = false, raf = 0;
+    // snow behind the tree (snowfall, below), a touch thicker than the hero's
+    var done = false, snow = snowfall(box, { per: 8000, max: 170 });
     function finish() {
       if (done) return;
       done = true;
-      cancelAnimationFrame(raf);
+      if (snow) snow.stop();
       document.removeEventListener('keydown', skip, true);
-      window.removeEventListener('resize', size);
       root.classList.remove('xmas-on');
       if (box.parentNode) box.parentNode.removeChild(box);
     }
@@ -26,48 +26,82 @@
     box.addEventListener('click', skip);
     document.addEventListener('keydown', skip, true);
     setTimeout(finish, 5500);   // should animationend never come (a hidden tab)
+  })();
 
-    // snow: a canvas behind the tree, flakes drifting down at their own pace
+  /* ---- Season snow on the homepage hero (the user, 2026-12-02) ----
+     Same season as the intro - 1 December to 14 January, always on
+     test.biomi.ge, ?xmas forces it, ?noxmas hides it - but every visit, not
+     once per tab. Never with reduced motion. It falls behind the title and the
+     cards (.hero__snow, style.css) and only runs while the hero is on screen. */
+  (function () {
+    var hero = document.querySelector('.hero');
+    if (!hero || !xmasSeason()) return;
+    try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+    var snow = snowfall(hero, { per: 11000, max: 140, cls: 'hero__snow' });
+    if (!snow || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      if (es[es.length - 1].isIntersecting) snow.start(); else snow.pause();
+    }).observe(hero);
+  })();
+
+  function xmasSeason() {
+    var q = location.search, d = new Date(), m = d.getMonth();
+    if (/[?&]noxmas\b/.test(q)) return false;
+    return /[?&]xmas\b/.test(q) || m === 11 || (m === 0 && d.getDate() <= 14) || /^test\./.test(location.hostname);
+  }
+
+  /* Snow: a canvas put first in `host`, flakes drifting down at their own
+     pace. As many flakes as the host is big (one per `per` square pixels, at
+     most `max`), topped up when it grows - a page opened in a background tab
+     measures 0 x 0 at first. White and brand-tinted on the dark theme;
+     blue and lilac on the light one, where white would not show. */
+  function snowfall(host, o) {
     var cv = document.createElement('canvas'), cx = cv.getContext && cv.getContext('2d');
-    if (!cx) return;
-    box.insertBefore(cv, box.firstChild);
-    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, flakes = [];
-    var COLS = ['255,255,255', '255,255,255', '255,255,255', '196,155,216', '139,164,251'];
-    // as many flakes as the screen is big - topped up when it grows (a page
-    // opened in a background tab measures 0 x 0 at first)
+    if (!cx) return null;
+    if (o.cls) cv.className = o.cls;
+    cv.setAttribute('aria-hidden', 'true');
+    host.insertBefore(cv, host.firstChild);
+    var DARK = ['255,255,255', '255,255,255', '255,255,255', '196,155,216', '139,164,251'];
+    var LIGHT = ['139,164,251', '139,164,251', '196,155,216', '133,81,154'];
+    var root = document.documentElement;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, flakes = [], raf = 0, last = 0;
     function size() {
-      W = box.clientWidth; H = box.clientHeight;
+      W = host.clientWidth; H = host.clientHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      for (var n = Math.min(170, Math.round(W * H / 8000)); flakes.length < n;) {
+      for (var n = Math.min(o.max, Math.round(W * H / o.per)); flakes.length < n;) {
         var r = 0.7 + Math.random() * 2.3;
         flakes.push({ x: Math.random() * W, y: Math.random() * H, r: r, v: 14 + r * 16 + Math.random() * 12,
-                      p: Math.random() * 6.28, a: 0.3 + Math.random() * 0.6, c: COLS[(Math.random() * COLS.length) | 0] });
+                      p: Math.random() * 6.28, a: 0.3 + Math.random() * 0.6, c: Math.random() });
       }
     }
-    size();
-    window.addEventListener('resize', size);
-    var last = 0;
     function frame(t) {
       var dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
       last = t;
-      if (!W && box.clientWidth) size();
+      if (!W && host.clientWidth) size();
+      var cols = root.getAttribute('data-theme') === 'light' ? LIGHT : DARK;
       cx.clearRect(0, 0, W, H);
       for (var k = 0; k < flakes.length; k++) {
         var f = flakes[k];
         f.p += dt;
         f.y += f.v * dt;
-        f.x += Math.sin(f.p * 1.1) * 0.35;
+        f.x += Math.sin(f.p * 1.1) * 21 * dt;
         if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
         cx.beginPath();
-        cx.fillStyle = 'rgba(' + f.c + ',' + f.a + ')';
+        cx.fillStyle = 'rgba(' + cols[(f.c * cols.length) | 0] + ',' + f.a + ')';
         cx.arc(f.x, f.y, f.r, 0, 6.2832);
         cx.fill();
       }
       raf = requestAnimationFrame(frame);
     }
-    raf = requestAnimationFrame(frame);
-  })();
+    function start() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+    function pause() { cancelAnimationFrame(raf); raf = 0; }
+    size();
+    window.addEventListener('resize', size);
+    start();
+    return { start: start, pause: pause,
+             stop: function () { pause(); window.removeEventListener('resize', size); if (cv.parentNode) cv.parentNode.removeChild(cv); } };
+  }
 
   /* ---- Form delivery: one place for both the contact form and the call-back
      panel.
