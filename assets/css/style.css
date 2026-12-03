@@ -541,7 +541,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
    ========================================================================= */
 .hero{position:relative;background:var(--bg);overflow:hidden;
   padding-top:calc(var(--header-h) + 40px);padding-bottom:60px}
-/* season snow (main.js, 1 Dec - 14 Jan): a canvas behind the title and the
+/* season snow (main.js, 29 Dec - 14 Jan): a canvas behind the title and the
    cards, fading out towards the foot so it does not stop at a hard edge */
 .hero__snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
   -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
@@ -2915,7 +2915,7 @@ a.pbuy__brand:hover::after,a.pbuy__brand:focus-visible::after{background:var(--g
 .pgal--print .pgal__thumbs img{object-fit:cover}
 
 /* ---- Christmas intro (the user, 2026-11-25) --------------------------------
-   The homepage opens on a short greeting from 1 December to the Old New Year
+   The homepage opens on a short greeting from 29 December to the Old New Year
    (14 January): a garland drawn as one zigzag line - the tree - ornaments at
    its corners, the Biomi mark as the star, snow (main.js, a canvas) and the
    wish. The <head> script of index(-en).html decides whether it plays - the

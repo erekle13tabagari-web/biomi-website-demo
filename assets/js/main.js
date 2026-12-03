@@ -29,7 +29,8 @@
   })();
 
   /* ---- Season snow on the homepage hero (the user, 2026-12-02) ----
-     Same season as the intro - 1 December to 14 January, always on
+     Same season as the intro - 29 December to 14 January (moved from
+     1 December by the user, 2026-12-03), always on
      test.biomi.ge, ?xmas forces it, ?noxmas hides it - but every visit, not
      once per tab. Never with reduced motion. It falls behind the title and the
      cards (.hero__snow, style.css) and only runs while the hero is on screen. */
@@ -45,9 +46,9 @@
   })();
 
   function xmasSeason() {
-    var q = location.search, d = new Date(), m = d.getMonth();
+    var q = location.search, d = new Date(), m = d.getMonth(), day = d.getDate();
     if (/[?&]noxmas\b/.test(q)) return false;
-    return /[?&]xmas\b/.test(q) || m === 11 || (m === 0 && d.getDate() <= 14) || /^test\./.test(location.hostname);
+    return /[?&]xmas\b/.test(q) || (m === 11 && day >= 29) || (m === 0 && day <= 14) || /^test\./.test(location.hostname);
   }
 
   /* Snow: a canvas put first in `host`, flakes drifting down at their own
