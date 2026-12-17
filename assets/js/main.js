@@ -230,6 +230,7 @@
     return run;
   })();
   georgianCaps(document);
+  window.georgianCaps = georgianCaps;   // the product pages' block at the end of this file uses it too
 
   /* ---- Analytics: Google Analytics 4 and the Meta Pixel, behind a consent bar ----
      Nothing from Google or Meta loads until the visitor says yes: privacy.html

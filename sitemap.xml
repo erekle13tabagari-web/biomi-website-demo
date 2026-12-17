@@ -28,13 +28,13 @@
     <loc>https://biomi.ge/</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/index-en.html"/>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/index-en.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/index-en.html"/>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/marketing.html</loc>
@@ -586,19 +586,19 @@
     <loc>https://biomi.ge/products/samsung.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-en.html"/>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/samsung-cac-360.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-cac-360.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-cac-360-en.html"/>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/samsung-cac-360-en.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-cac-360.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-cac-360-en.html"/>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/samsung-cac-ceiling.html</loc>
@@ -685,16 +685,40 @@
     <lastmod>2026-10-02</lastmod>
   </url>
   <url>
+    <loc>https://biomi.ge/products/samsung-dvm-fresh-air.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-dvm-fresh-air.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-dvm-fresh-air-en.html"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://biomi.ge/products/samsung-dvm-fresh-air-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-dvm-fresh-air.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-dvm-fresh-air-en.html"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://biomi.ge/products/samsung-dvm-outdoor.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-dvm-outdoor.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-dvm-outdoor-en.html"/>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/samsung-dvm-outdoor-en.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-dvm-outdoor.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-dvm-outdoor-en.html"/>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://biomi.ge/products/samsung-dvm-s2-outdoor.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-dvm-s2-outdoor.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-dvm-s2-outdoor-en.html"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://biomi.ge/products/samsung-dvm-s2-outdoor-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-dvm-s2-outdoor.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-dvm-s2-outdoor-en.html"/>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/samsung-dvm-wall.html</loc>
@@ -724,19 +748,31 @@
     <loc>https://biomi.ge/products/samsung-en.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-en.html"/>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://biomi.ge/products/samsung-fjm-cassette-4way.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-fjm-cassette-4way.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-fjm-cassette-4way-en.html"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://biomi.ge/products/samsung-fjm-cassette-4way-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-fjm-cassette-4way.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-fjm-cassette-4way-en.html"/>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/samsung-fjm-duct-low-static.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-fjm-duct-low-static.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-fjm-duct-low-static-en.html"/>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/samsung-fjm-duct-low-static-en.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-fjm-duct-low-static.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-fjm-duct-low-static-en.html"/>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/samsung-fjm-outdoor.html</loc>
@@ -751,28 +787,40 @@
     <lastmod>2026-11-13</lastmod>
   </url>
   <url>
+    <loc>https://biomi.ge/products/samsung-fjm-wall.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-fjm-wall.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-fjm-wall-en.html"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://biomi.ge/products/samsung-fjm-wall-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-fjm-wall.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-fjm-wall-en.html"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://biomi.ge/products/samsung-fjm-wall-windfree.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-fjm-wall-windfree.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-fjm-wall-windfree-en.html"/>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/samsung-fjm-wall-windfree-en.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-fjm-wall-windfree.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-fjm-wall-windfree-en.html"/>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/samsung-fjm-windfree.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-fjm-windfree.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-fjm-windfree-en.html"/>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/samsung-fjm-windfree-en.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/samsung-fjm-windfree.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/samsung-fjm-windfree-en.html"/>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/underfloor-heating.html</loc>
@@ -1162,13 +1210,13 @@
     <loc>https://biomi.ge/products/vrf-vrv.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/vrf-vrv.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/vrf-vrv-en.html"/>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/vrf-vrv-en.html</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://biomi.ge/products/vrf-vrv.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://biomi.ge/products/vrf-vrv-en.html"/>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://biomi.ge/products/warmhaus.html</loc>

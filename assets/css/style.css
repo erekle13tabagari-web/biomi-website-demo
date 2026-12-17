@@ -329,7 +329,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   display:inline-block;font-size:13px;font-weight:600;letter-spacing:.14em;
   text-transform:uppercase;color:var(--gold-600);margin-bottom:14px;
 }
-.eyebrow::after{content:"";display:block;width:42px;height:2px;background:var(--gold);margin-top:10px}
+.eyebrow::after{content:"";display:block;width:42px;height:2px;border-radius:99px;background:var(--gold);margin-top:10px}
 .section__head{max-width:720px;margin-bottom:36px}
 .center{text-align:center;margin-inline:auto}
 .center .eyebrow::after{margin-inline:auto}
@@ -413,9 +413,14 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 .prod-menu__chapter:last-child{border-bottom:0}
 /* The name is a link to the chapter's page (heating.html ...); the caret beside
    it opens the flyout on a click, for a touchscreen or the keyboard. */
-.prod-menu__head{display:flex;align-items:center;border-radius:8px;
+.prod-menu__head{position:relative;display:flex;align-items:center;border-radius:8px;
   transition:background .25s var(--ease),box-shadow .25s var(--ease)}
-.prod-menu__chapter.is-active > .prod-menu__head{background:var(--bg-soft);box-shadow:inset 2px 0 0 var(--gold)}
+/* The accent rules are bars of their own (::before/::after) rather than borders or
+   inset shadows, so their ends can be rounded (2026-12-17). */
+.prod-menu__head::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:2px;border-radius:99px;
+  background:var(--gold);opacity:0;transition:opacity .25s var(--ease)}
+.prod-menu__chapter.is-active > .prod-menu__head{background:var(--bg-soft)}
+.prod-menu__chapter.is-active > .prod-menu__head::before{opacity:1}
 .dropdown .prod-menu__link{flex:1;min-width:0;display:flex;align-items:center;gap:11px;
   padding:9px 4px 9px 12px;font-size:13.5px;font-weight:600;letter-spacing:.04em;line-height:1.3;
   color:var(--body);text-transform:uppercase;background:none;transition:color .25s var(--ease)}
@@ -547,7 +552,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .hero__head,.hero__viewport{position:relative}
 .hero__head{margin-bottom:30px}
-.hero__head .tag{display:inline-block;width:48px;height:3px;background:var(--gold);margin-bottom:16px}
+.hero__head .tag{display:inline-block;width:48px;height:3px;border-radius:99px;background:var(--gold);margin-bottom:16px}
 .hero__head h1{color:var(--ink-strong);font-size:clamp(28px,4vw,48px);font-weight:700;
   max-width:840px;letter-spacing:.01em}
 /* draggable (main.js): pan-y keeps the page scrolling on a vertical swipe and
@@ -734,7 +739,7 @@ a.news__img img{transition:transform .5s var(--ease)}
   transform:translateY(-50%) translateX(26px);opacity:0;visibility:hidden;pointer-events:none;
   transition:opacity .5s var(--ease) .2s,transform .5s var(--ease) .2s}
 .ring-wrap.is-focused .ring__detail{opacity:1;visibility:visible;transform:translateY(-50%);pointer-events:auto}
-.ring__detail-tag{display:inline-block;width:42px;height:3px;background:var(--gold);margin-bottom:16px}
+.ring__detail-tag{display:inline-block;width:42px;height:3px;border-radius:99px;background:var(--gold);margin-bottom:16px}
 .ring__detail-title{font-size:clamp(22px,2.4vw,30px);color:#fff;font-weight:600;margin-bottom:12px}
 .ring__detail-desc{font-size:16px;color:rgba(255,255,255,.72);line-height:1.7}
 /* A step with a page of its own gets a way through from the panel. The panel
@@ -1711,7 +1716,10 @@ html[lang="ka"] .footer__made{letter-spacing:.04em}
   border:0;border-bottom:2px solid transparent;white-space:nowrap;
   transition:color .25s var(--ease),border-color .25s var(--ease)}
 .cat-tab:hover{color:var(--ink-strong)}
-.cat-tab.is-on{color:var(--gold-600);border-bottom-color:var(--gold)}
+.cat-tab.is-on{color:var(--gold-600)}
+.cat-tab::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:99px;
+  background:var(--gold);opacity:0;transition:opacity .25s var(--ease)}
+.cat-tab.is-on::after{opacity:1}
 .cat-tab:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:8px}
 .cat-tab__ico{flex:0 0 auto;width:28px;height:28px;transition:transform .4s var(--ease)}
 .cat-tab.is-on .cat-tab__ico{transform:scale(1.1)}
@@ -1736,7 +1744,7 @@ html[lang="ka"] .footer__made{letter-spacing:.04em}
 @media (prefers-reduced-motion:reduce){
   .catalog--tabs .catalog__chapter.is-on > h3,
   .catalog--tabs .catalog__chapter.is-on .catalog__card{animation:none}
-  .cat-tab,.cat-tab__ico,.catalog__card,.catalog__pic img{transition:none}
+  .cat-tab,.cat-tab::after,.cat-tab__ico,.catalog__card,.catalog__pic img{transition:none}
 }
 
 @media (max-width:1120px){
@@ -1764,6 +1772,7 @@ html[lang="ka"] .footer__made{letter-spacing:.04em}
     border:1px solid var(--line);border-radius:100px;background:var(--surface);
     white-space:normal}
   .cat-tab.is-on{border-color:var(--gold)}
+  .cat-tab::after{display:none}
   .cat-tab__ico{width:20px;height:20px}
   /* 10.5, not 11: half a pill on a 375px screen leaves 99px for a label and
      the longest name that stays whole there wants 88 of it. At 11 it wants 92,
@@ -1934,8 +1943,10 @@ html[lang="ka"] .footer__made{letter-spacing:.04em}
 .article__body ul li{margin-bottom:8px}
 .article__body a{color:var(--gold-600);text-decoration:underline;text-underline-offset:3px}
 .article__body a:hover{color:var(--gold)}
-.article__body blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 22px;margin:28px 0;
+.article__body blockquote{position:relative;padding:4px 0 4px 25px;margin:28px 0;
   font-size:19px;line-height:1.6;color:var(--gold-600)}
+.article__body blockquote::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  border-radius:99px;background:var(--gold)}
 .article__body blockquote cite{display:block;font-style:normal;font-size:14px;color:var(--muted);margin-top:10px}
 .article__stats{display:flex;gap:36px;flex-wrap:wrap;background:var(--bg-soft);
   border-radius:var(--radius);padding:26px 30px;margin:30px 0}
@@ -1974,7 +1985,7 @@ html[lang="ka"] .footer__made{letter-spacing:.04em}
   .article__body h2{font-size:19px;margin:26px 0 10px}
   .article__body ul{margin:0 0 14px 18px}
   .article__body ul li{margin-bottom:6px;line-height:1.55}
-  .article__body blockquote{font-size:16.5px;margin:22px 0;padding-left:16px}
+  .article__body blockquote{font-size:16.5px;margin:22px 0;padding-left:19px}
   .article__foot{margin-top:28px;padding-top:20px}
 }
 
@@ -2151,8 +2162,10 @@ html[lang="ka"] .footer__made{letter-spacing:.04em}
 /* A category's own filters on a chapter page (heating.html ...): closed until
    its box is ticked, then dropping down under it, indented on an accent rule
    so they read as belonging to that category. main.js opens and scopes them. */
-.pfilter__sub{margin:2px 0 8px 7px;padding:2px 0 4px 17px;border-left:2px solid var(--gold);
+.pfilter__sub{position:relative;margin:2px 0 8px 7px;padding:2px 0 4px 19px;
   animation:pfilter-drop .28s var(--ease) both}
+.pfilter__sub::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:99px;
+  background:var(--gold)}
 .pfilter__sub[hidden]{display:none}
 @keyframes pfilter-drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .pfilter__subgroup + .pfilter__subgroup{margin-top:6px}
@@ -2453,10 +2466,13 @@ a.pbuy__brand:hover::after,a.pbuy__brand:focus-visible::after{background:var(--g
 }
 
 .ptabs__nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin-bottom:28px}
-.ptabs__nav button{padding:14px 18px;background:none;border:0;border-bottom:2px solid transparent;
+.ptabs__nav button{position:relative;padding:14px 18px;background:none;border:0;border-bottom:2px solid transparent;
   font-weight:600;font-size:15px;color:var(--muted);cursor:pointer;margin-bottom:-1px;transition:.2s}
 .ptabs__nav button:hover{color:var(--ink)}
-.ptabs__nav button.active{color:var(--ink);border-bottom-color:var(--gold)}
+.ptabs__nav button.active{color:var(--ink)}
+.ptabs__nav button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:99px;
+  background:var(--gold);opacity:0;transition:opacity .2s}
+.ptabs__nav button.active::after{opacity:1}
 .ptabs__panel{display:none;animation:foldin .3s var(--ease)}
 .ptabs__panel.active{display:block}
 .ptabs__panel h3{font-size:18px;margin-bottom:12px}

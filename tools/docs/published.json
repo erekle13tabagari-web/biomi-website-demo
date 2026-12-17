@@ -2645,6 +2645,18 @@
                   ]
     },
     {
+        "file":  "samsung-fjm-wall-user.pdf",
+        "class":  "user",
+        "cat":  "ac",
+        "model":  "",
+        "name":  "FJM002-00_IB_Global_HP_Wind_GEO_EA_EN-WEB_200610.pdf",
+        "mb":  1.88,
+        "srcmb":  12.85,
+        "slugs":  [
+                      "samsung-fjm-wall"
+                  ]
+    },
+    {
         "file":  "samsung-fjm-wall-windfree-user.pdf",
         "class":  "user",
         "cat":  "ac",

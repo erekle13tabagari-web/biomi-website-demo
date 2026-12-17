@@ -64,6 +64,7 @@
     { "dir": "Samsung\\CAC\\შიდა ბლოკი ჭერის",             "slugs": ["samsung-cac-ceiling"] },
     { "dir": "Samsung\\DVM\\შიდა ბლოკი კასეტური 4-დინებიანი WindFree", "slugs": ["samsung-dvm-cassette-4way"] },
     { "dir": "Samsung\\FJM\\შიდა ბლოკი კედლის WindFree",   "slugs": ["samsung-fjm-wall-windfree"] },
+    { "dir": "Samsung\\FJM\\შიდა ბლოკი კედლის",            "slugs": ["samsung-fjm-wall"] },
     { "dir": "Samsung\\FJM\\შიდა ბლოკი კასეტური 1-დინებიანი WindFree", "slugs": ["samsung-fjm-windfree"] }
   ]
 }
